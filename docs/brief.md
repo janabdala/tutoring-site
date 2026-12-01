@@ -1,5 +1,7 @@
 # Project brief
 
+Written by: Jan, Gilles, Mathijs and Ward
+
 The short description of your site: who it is for and what it does. Its reader has never seen your
 site, so write what a stranger needs to understand it. Keep the brief
 to one page; the details belong in `docs/requirements.md`.
@@ -30,10 +32,10 @@ made-up city library. It runs author talks, a reading group and story hours for 
 
 </td></tr></table>
 
-- **The promise:** TODO: [Your service] helps [who] to [do what], so that [what the organisation gets].
-- **Who runs it:** TODO:
-- **What it offers:** TODO:
-- **Real or made up:** TODO:
+- **The promise:** StudyBuddy helps first-year students to book a tutoring session, so that the tutors know in advance who is coming and what they need help with.
+- **Who runs it:** A group of senior students who tutor, coordinated by one tutor coordinator.
+- **What it offers:** Short tutoring sessions in subjects such as statistics, economics and accounting, given by senior students.
+- **Real or made up:** StudyBuddy is a made-up peer-tutoring service at a university faculty.
 
 ## Its users
 
@@ -53,17 +55,18 @@ count them at two events.
 
 | Kind of user | What they come to do | What they have when it is done |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| A first-year student who struggles with a subject | Finds a tutor for that subject and books a session | A booked place, so the student knows help is waiting |
+| The tutor coordinator | Opens the bookings of a session | Knows how many students come and which subject they need |
 
 | Comparable site (its address) | Date we looked | One thing we learned from it |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| https://bijleshuis.be/hoe-het-werkt/ | 1 December 2026 | It explains the service in three numbered steps before it asks the visitor to fill in a form. |
+| https://www.mysherpa.be/nl/hoger/bijles | 1 December 2026 | It has a separate page for each subject, so a student starts from the subject that is difficult. |
 
 | What we do not know yet | How and when we will find out |
 | --- | --- |
-| TODO: | TODO: |
+| How many students come to a tutor without booking | We ask the coordinator to count them during two weeks. |
+| Whether students want to choose a specific tutor or only a subject | We ask the person in the first usability test. |
 
 ## The two tasks, ranked
 
@@ -88,16 +91,16 @@ tells the library how many people are coming.
 
 </td></tr></table>
 
-1. **Task 1 (the primary task):** TODO: the task, as an action
-   - **Type:** TODO: informational, transactional, application or platform
-   - **Outcome:** TODO: what the user has when it is done
-   - **When it fails:** TODO: what users lose
-2. **Task 2:** TODO: the task, as an action
-   - **Type:** TODO: informational, transactional, application or platform
-   - **Outcome:** TODO: what the user has when it is done
-   - **When it fails:** TODO: what users lose
+1. **Task 1 (the primary task):** Book a place in a tutoring session.
+   - **Type:** Transactional
+   - **Outcome:** The booking is saved for a session that still had a free place, and the student sees an honest confirmation.
+   - **When it fails:** The tutors do not know who is coming, and a student may arrive at a full session.
+2. **Task 2:** Find a tutor for a subject.
+   - **Type:** Informational
+   - **Outcome:** The student knows which tutors teach the subject and when they are available.
+   - **When it fails:** A student can still ask a friend or the coordinator, but loses time.
 
-**Why task 1 must work first:** TODO: two or three sentences
+**Why task 1 must work first:** Without booking, the tutors cannot prepare and a session can be overfull. A student who cannot find a tutor can still ask someone, but a booking that is lost or sold twice costs the student and the tutor their time. So booking must work before anything else.
 
 ## Constraints
 
@@ -114,7 +117,7 @@ people, time and budget. If you have nothing to add, write "None".
 - Test data only: made-up names, e-mail addresses and bookings, never real personal data.
 - No payments.
 - Free plans only.
-- TODO: add any other constraint your project has, or write "None".
+- The tutors are volunteers with limited time, and there is no budget for paid software.
 
 ## Not in this version
 
@@ -131,5 +134,6 @@ events are full more than a week before they take place.
 
 | Left out | Why | We look at it again when |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Online payment | The project allows no payments. | The service continues after the course and wants to charge a fee. |
+| Student accounts | A booking needs only a name and an e-mail address. | Students ask to see or change their earlier bookings. |
+| Reminder messages | The tutors cannot keep up an extra channel this term. | Many booked students do not show up. |
