@@ -1,48 +1,23 @@
 # Requirements
 
-What the site must do, written so that someone else can check it. Each requirement expresses a need of
-your users, and has a check that passes or fails on the live site. Add a row per requirement.
-
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-In a team, write under the title who wrote this document, by first name or GitHub username.
-
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per requirement. Cover both of your user tasks first, then accessibility,
-privacy and speed. The five columns:
-- **Id:** R1, R2 and so on. A number is never used again.
-- **Requirement:** who can do what, under which condition. It names no product.
-- **Serves:** the task or the need behind it, in the words of the user or the organisation, with
-  the evidence it rests on, or how you will collect it.
-- **Check:** the page, the action and the exact result on the live site, so that another person can
-  run the check without asking you.
-- **Result:** "passed" with the date you checked it on the live site, or "not yet" with what is
-  missing, for example "not yet: not built".
-
-A requirement says what the site must do. Ask of each line: can the same outcome be reached in a
-different way? "A user can see which events are full" is a requirement, because a "Full" label and
-"0 seats left" both reach it. "A red Full label on the button" is one way of building it.
-
-**Example of one row:** R1. Requirement: a user can reserve one seat at an event that still has
-seats, with a name and an e-mail address, and sees a confirmation that says the reservation is
-saved. Serves: reserving a seat; the events coordinator needs to know before each event how many
-people are coming. Check: on `/events`, open "Meet the author" and reserve a seat with made-up
-details: the confirmation says the reservation is saved, and the reservation is listed in `/admin`.
-Result: not yet: the reservation is listed in `/admin`, but the confirmation does not say that it
-is saved.
-
-</td></tr></table>
+Written by: Jan, Gilles, Ward and Mathijs
 
 | Id | Requirement | Serves | Check | Result |
 | --- | --- | --- | --- | --- |
-| R1 | TODO: who can do what, under which condition | TODO: the task or the need behind it | TODO: on the live site, what someone does, and what they must see | TODO: "passed" with the date you checked, or "not yet" with what is missing |
-| R2 | TODO: | TODO: | TODO: | TODO: |
+| R1 | A first-year student can book one place in a tutoring session with a name and an e-mail address, and sees a confirmation that says the booking is saved. | Booking a session. Student: "I want to know that help is waiting for me before I go." Evidence: to collect, ask five first-year students how they get help now. | On a session's page, choose the session, fill in a made-up name and e-mail address, send the form. The confirmation shows the subject, the tutor and the time, and the booking appears in /admin under Bookings. | not yet: not built |
+| R2 | A session with no places left cannot be booked, and the page says which sessions still have room. | The tutors' need to know how many students come, so that no session gets more students than places. Evidence: to collect, ask the coordinator how often a session was too full. | Book every place of one session, then try one more booking for it. The booking is refused with a clear message, no booking is saved, and the page names the sessions that still have room. | not yet: not built |
+| R3 | A student can say what they need help with when they book. | The tutors' need to know in advance what students need. Evidence: to collect, ask two tutors what they want to know before a session. | On the booking form, type a short question in the field for what you need help with and send. The booking in /admin shows that text. | not yet: not built |
+| R4 | A student who sends the booking form with a mistake sees what to fix next to the field, and what they typed stays. | Booking a session, the same need as R1. | Leave the e-mail address empty, or type one without @, and send. A message next to that field says what to fix, and the other fields keep their text. | not yet: not built |
+| R5 | A student who sends the same booking twice, by a double click or a retry, gets one booking. | Booking a session. The coordinator needs correct numbers of who comes. | On the booking form, send the form twice quickly. /admin under Bookings shows one booking. | not yet: not built |
+| R6 | When the booking cannot be saved, the student is told that it was not saved and what to do, and what they typed stays. | Booking a session: a student must never believe a booking exists when it does not. | Switch off the connection, send the form. The page says that the booking was not saved, and the fields still hold the typed text. | not yet: not built |
+| R7 | A student can see only the sessions for a chosen subject, and the page says how many there are. | Finding a session. Student: "I need help with statistics, not a list of everything." Evidence: to collect, ask five students which subject they search first. | On the sessions page, choose a subject. Only sessions for that subject remain, and the page says how many. | not yet: not built |
+| R8 | A student can share or bookmark a filtered list, and the Back button returns to it. | Finding a session, the same need as R7. | Choose a subject, copy the address into a new window: the same filtered list shows. Open a session, press Back: the filter is still on. | not yet: not built |
+| R9 | From a session or tutor, a student can go to the subjects they teach, and from a subject back to its sessions or tutors. | Finding a session, the same need as R7: students compare tutors per subject. | Open a tutor, follow a subject link, then follow a link on the subject page back to a tutor. | not yet: not built |
+| R10 | A student can see for each session the subject, the tutor, the time and the places left before they book. | Finding a session. Student: "I want to know if it fits my schedule." Evidence: to collect, ask five students what they check before they come. | Open the sessions page. Each session shows subject, tutor, time and places left. | not yet: not built |
+| R11 | The coordinator can see, for a chosen day, how many students booked and for which subject. | The coordinator's need to know how many students come and which subjects they need. Evidence: to collect, ask the coordinator how they plan now. | Log in to /admin, open Bookings. Filter or sort so that you see tomorrow's bookings with their subject and note. | not yet: not built |
+| R12 | A user can complete both tasks with the keyboard alone, and always sees which element has focus. | Users who cannot use a mouse. | Do both tasks with Tab, Shift+Tab, Enter and Space only. The focus is visible at every step. | not yet: not built |
+| R13 | Every form field has a visible label, also after typing. | Booking a session, the same need as R1. | On the booking form, type in every field. Each label stays visible next to its field. | not yet: not built |
+| R14 | Text is readable: normal text has a contrast ratio of at least 4.5:1 and large text at least 3:1. | All users, including users with low vision. | Measure each text and background pair with a contrast checker and write down the tool and the numbers. | not yet: not built |
+| R15 | Both tasks work on a phone-width screen (390 px) without sideways scrolling. | Students who use their phone. Evidence: to collect, ask five students which device they use. | Open the live site at 390 px width. Do both tasks. No page scrolls sideways. | not yet: not built |
+| R16 | The pages a student needs for both tasks load without noticeable waiting. | All users. | Run a speed test on the sessions page and write down the tool, the date and the main numbers. | not yet: not built |
+| R17 | The privacy page says what a booking stores and that the site holds made-up data only. | Students who want to know what happens with their details. | Open the privacy page. It names the stored fields (name, e-mail, subject, note) and says that this is a practice project. | not yet: not built |
