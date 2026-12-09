@@ -34,7 +34,9 @@ on the event's page, under the seats left, so that the user sees both at once.
 
 </td></tr></table>
 
-- **Our sketches:** TODO: the lines that show your pictures, or links to them
+- **Our sketches:**
+  ![Booking page sketched at phone width](sketch-booking-phone.jpg)
+  ![Booking page sketched at laptop width](sketch-booking-laptop.jpg)
 - **What we changed between them:** TODO:
 
 ## Palette and type
@@ -102,9 +104,9 @@ events list and on each event's page.
 
 | Principle | What we did | Where it shows on our site |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Visibility of system status | Each session says how many places are left, for example "2 places left" | The session list and the booking page |
+| Signifiers | A session with room looks like a button. A full session says "Full" and is no longer a button. Colour is never the only signal | The session list |
+| Error prevention | The form lets a student choose only sessions that still have room | The booking form |
 
 ## Forms and feedback
 
