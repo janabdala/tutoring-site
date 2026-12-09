@@ -127,17 +127,17 @@ event is full, the event now shows "Full", and the name and e-mail address stay 
 
 </td></tr></table>
 
-**Form:** TODO: the name of the form, and the page it is on
+**Form:** The booking form, on the session page
 
 | State | What the user sees |
 | --- | --- |
-| Empty | TODO: |
-| Pending | TODO: |
-| Invalid | TODO: |
-| Full | TODO: |
-| Failed | TODO: |
-| Repeated | TODO: |
-| Saved | TODO: |
+| Empty | Name and e-mail are required, the note is optional. Every field has a visible label |
+| Pending | The button says "Saving your booking…" and cannot be pressed again until the answer is back |
+| Invalid | A box at the top says which fields to check, a message under each field says what to change, and everything the student typed stays |
+| Full | "This slot is full. Choose another time." The details stay, so the student can choose another session |
+| Failed | "Your booking was not saved because of a problem on our side. Please try again in a minute." The details stay. If no answer comes back, the form says it cannot tell whether the booking was saved, and pressing the button again books only once |
+| Repeated | Pressing the button twice never makes two bookings |
+| Saved | "Your booking is saved." The confirmation says that no one will contact the student, because the site sends no e-mail |
 
 ## What makes it our own
 
