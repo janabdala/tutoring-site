@@ -36,8 +36,9 @@ on the event's page, under the seats left, so that the user sees both at once.
 
 - **Our sketches:**
   ![Booking page sketched at phone width](sketch-booking-phone.jpg)
+  ![Booking page, second sketch at phone width](sketch-booking-v2-phone.jpg)
   ![Booking page sketched at laptop width](sketch-booking-laptop.jpg)
-- **What we changed between them:** TODO:
+- **What we changed between them:** In the first sketch a student could not see which session was chosen, and the full session looked like the session with places left. In the second sketch the chosen session has a thick border and the word "Chosen", the full session has a dashed border, and a line above the form repeats which session the student is booking.
 
 ## Palette and type
 
