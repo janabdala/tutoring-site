@@ -65,10 +65,10 @@ without help.
 | --- | --- | --- | --- |
 | Content | The site administrator | Only the administrator (janabdala) can log in and manage content through `/admin`. | 9 December 2026, when the administrator confirmed that topics can be edited. |
 | Access | The site administrator | Only the administrator (janabdala) can log in using their email address and password. |  9 December 2026, when the administrator successfully logged in. |
-| Updates | The development team) | The team members and professor have access to the GitHub repository. Only janabdala has access to the Vercel project as Owner | 9 December 2026 |
-| Monitoring | The site administrator | Only janabdala can access Vercel Analytics and Logs. | 9 Decemeber 2026 |
-| Backup and restore | The site administrator | Only janabdala has access to Neon through Vercel. | 9 December 2026 |
-| Ownership | The project administrator | Team members and the professor can access GitHub. Only janabdala owns the Vercel project and its connected storage. | 9 December 2026 |
+| Updates | The development team | The team members and professor have access to the GitHub repository. Only janabdala has access to the Vercel project as Owner | Never - the security update process has not been tested. |
+| Monitoring | The site administrator | Only janabdala can access Vercel Analytics and Logs. | Never - the monitoring process has not been tested. |
+| Backup and restore | The site administrator | Only janabdala has access to Neon through Vercel. | Never - restoring a database backup has not been tested. |
+| Ownership | The project administrator | Team members and the professor can access GitHub. Only janabdala owns the Vercel project and its connected storage. | 9 December 2026, when account access and project ownership were checked. |
 
 <table width="100%"><tr></tr><tr><td>
 
