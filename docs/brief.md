@@ -60,7 +60,7 @@ count them at two events.
 
 | Comparable site (its address) | Date we looked | One thing we learned from it |
 | --- | --- | --- |
-| https://bijleshuis.be/hoe-het-werkt/ | 1 December 2026 | It explains the service in three numbered steps before it asks the visitor to fill in a form. |
+| https://bijleshuis.be/hoe-het-werkt/ | 1 December 2026 | It explains the service in three numbered steps before it asks the user to fill in a form. |
 | https://www.mysherpa.be/nl/hoger/bijles | 1 December 2026 | It has a separate page for each subject, so a student starts from the subject that is difficult. |
 
 | What we do not know yet | How and when we will find out |
