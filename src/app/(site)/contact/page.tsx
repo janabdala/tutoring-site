@@ -44,6 +44,9 @@ export default async function ContactPage() {
         loading="lazy"
         className="h-80 w-full max-w-(--container-reading) rounded-frame border border-line"
       />
+       <p>
+        Example location only: StudyBuddy is a fictional practice project and has no link with this library.
+      </p>
       <p>
         <a href="https://www.openstreetmap.org/?mlat=51.042890&mlon=3.727270#map=19/51.042890/3.727270">Open the map on its own page</a>
       </p>
