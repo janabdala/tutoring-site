@@ -34,8 +34,12 @@ on the event's page, under the seats left, so that the user sees both at once.
 
 </td></tr></table>
 
-- **Our sketches:** TODO: the lines that show your pictures, or links to them
-- **What we changed between them:** TODO:
+- **Our sketches:**
+  ![Booking page sketched at phone width](sketch-booking-phone.jpg)
+  ![Booking page, second sketch at phone width](sketch-booking-v2-phone.jpg)
+  ![Booking page sketched at laptop width](sketch-booking-laptop.jpg)
+  ![Booking page, second sketch at laptop width](sketch-booking-v2-laptop.jpg)
+- **What we changed between them:** In the first sketch a student could not see which session was chosen, and the full session looked like the session with places left. In the second sketch the chosen session has a thick border and the word "Chosen", the full session has a dashed border, and a line above the form repeats which session the student is booking. The same three changes are made at laptop width.
 
 ## Palette and type
 
@@ -53,15 +57,26 @@ Contrast Checker. We chose a warm background because the library's own posters u
 
 | Colour (its name and value) | What it is used for |
 | --- | --- |
-| TODO: | TODO: |
-| TODO: | TODO: |
+| Ink `#14213D` | Text and headings |
+| Page `#F7F9FC` | Background of the pages |
+| Soft `#E3EBFA` | Cards and panels, such as the sessions |
+| Primary `#1D4ED8` | Buttons and links |
+| Accent `#FBBF24` | Marks the chosen session |
+| Muted `#E5E7EB` | Background of a full session |
+| Error `#B91C1C` | Error messages |
 
 | Text colour | Background colour | Contrast ratio | Measured with |
 | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: |
+| Ink `#14213D` | Page `#F7F9FC` | 15.14:1 | WebAIM Contrast Checker |
+| Ink `#14213D` | Soft `#E3EBFA` | 13.33:1 | WebAIM Contrast Checker |
+| White `#FFFFFF` | Primary `#1D4ED8` | 6.70:1 | WebAIM Contrast Checker |
+| Primary `#1D4ED8` | Page `#F7F9FC` | 6.35:1 | WebAIM Contrast Checker |
+| Ink `#14213D` | Accent `#FBBF24` | 9.56:1 | WebAIM Contrast Checker |
+| Ink `#14213D` | Muted `#E5E7EB` | 12.90:1 | WebAIM Contrast Checker |
+| Error `#B91C1C` | Page `#F7F9FC` | 6.13:1 | WebAIM Contrast Checker |
 
-- **Our fonts and sizes:** TODO:
-- **Why these colours and fonts fit our users:** TODO:
+- **Our fonts and sizes:** Inter (or the system font), headings 28 to 32 px, body text 16 px.
+- **Why these colours and fonts fit our users:** Calm blue and a light background keep long text easy to read for students who study on screen. The amber accent is used only to mark the chosen session, so it stands out. Dark text on every background gives high contrast, also on a phone in daylight.
 
 ## Layout at phone and laptop width
 
@@ -102,9 +117,9 @@ events list and on each event's page.
 
 | Principle | What we did | Where it shows on our site |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Visibility of system status | Each session says how many places are left, for example "2 places left" | The session list and the booking page |
+| Signifiers | A session with room looks like a button. A full session says "Full" and is no longer a button. Colour is never the only signal | The session list |
+| Error prevention | The form lets a student choose only sessions that still have room | The booking form |
 
 ## Forms and feedback
 
@@ -125,17 +140,17 @@ event is full, the event now shows "Full", and the name and e-mail address stay 
 
 </td></tr></table>
 
-**Form:** TODO: the name of the form, and the page it is on
+**Form:** The booking form, on the session page
 
 | State | What the user sees |
 | --- | --- |
-| Empty | TODO: |
-| Pending | TODO: |
-| Invalid | TODO: |
-| Full | TODO: |
-| Failed | TODO: |
-| Repeated | TODO: |
-| Saved | TODO: |
+| Empty | Name and e-mail are required, the note is optional. Every field has a visible label |
+| Pending | The button says "Saving your booking…" and cannot be pressed again until the answer is back |
+| Invalid | A box at the top says which fields to check, a message under each field says what to change, and everything the student typed stays |
+| Full | "This slot is full. Choose another time." The details stay, so the student can choose another session |
+| Failed | "Your booking was not saved because of a problem on our side. Please try again in a minute." The details stay. If no answer comes back, the form says it cannot tell whether the booking was saved, and pressing the button again books only once |
+| Repeated | Pressing the button twice never makes two bookings |
+| Saved | "Your booking is saved." The confirmation says that no one will contact the student, because the site sends no e-mail |
 
 ## What makes it our own
 

@@ -28,16 +28,16 @@ repository must be transferred to the library before that member leaves.
 
 </td></tr></table>
 
-- **Live site:** TODO: its address
-- **Repository:** TODO: its address
-- **Admin screen:** TODO: its address
+- **Live site:** https://tutoring-site-mocha.vercel.app
+- **Repository:** https://github.com/janabdala/tutoring-site
+- **Admin screen:** https://tutoring-site-mocha.vercel.app/admin
 
 | Service | What it holds | Owner (account name, not the password) |
 | --- | --- | --- |
-| GitHub | the code | TODO: |
-| Vercel | the live site and its settings | TODO: |
-| Neon | the database (connected through Vercel) | TODO: |
-| Vercel Blob | the images | TODO: |
+| GitHub | the code | janabdala |
+| Vercel | the live site and its settings | janabdala |
+| Neon | the database (connected through Vercel) | janabdala |
+| Vercel Blob | the images | janabdala  |
 
 <table width="100%"><tr></tr><tr><td>
 
@@ -63,12 +63,12 @@ without help.
 
 | Responsibility | Owner (a role) | Who can log in | Last tested |
 | --- | --- | --- | --- |
-| Content | TODO: | TODO: | TODO: |
-| Access | TODO: | TODO: | TODO: |
-| Updates | TODO: | TODO: | TODO: |
-| Monitoring | TODO: | TODO: | TODO: |
-| Backup and restore | TODO: | TODO: | TODO: |
-| Ownership | TODO: | TODO: | TODO: |
+| Content | The site administrator | Only the administrator (janabdala) can log in and manage content through `/admin`. | 9 December 2026, when the administrator confirmed that topics can be edited. |
+| Access | The site administrator | Only the administrator (janabdala) can log in using their email address and password. |  9 December 2026, when the administrator successfully logged in. |
+| Updates | The development team | The team members and professor have access to the GitHub repository. Only janabdala has access to the Vercel project as Owner | Never - the security update process has not been tested. |
+| Monitoring | The site administrator | Only janabdala can access Vercel Analytics and Logs. | Never - the monitoring process has not been tested. |
+| Backup and restore | The site administrator | Only janabdala has access to Neon through Vercel. | Never - restoring a database backup has not been tested. |
+| Ownership | The project administrator | Team members and the professor can access GitHub. Only janabdala owns the Vercel project and its connected storage. | 9 December 2026, when account access and project ownership were checked. |
 
 <table width="100%"><tr></tr><tr><td>
 
@@ -80,9 +80,9 @@ developer.
 
 </td></tr></table>
 
-- **Who edits which content in `/admin`:** TODO:
-- **How a new editor gets an account:** TODO:
-- **What needs a developer:** TODO:
+- **Who edits which content in `/admin`:** The administrator manages the website content and records through the admin dashboard.
+- **How a new editor gets an account:** A new user can be created through Users > Create New in the admin dashboard by entering an email address and password. Currently, only janabdala has an account.
+- **What needs a developer:** Changes to the website structure, functionality, database schema and new features require a developer.
 
 ## Left out, and in which order
 
