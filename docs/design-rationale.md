@@ -57,15 +57,26 @@ Contrast Checker. We chose a warm background because the library's own posters u
 
 | Colour (its name and value) | What it is used for |
 | --- | --- |
-| TODO: | TODO: |
-| TODO: | TODO: |
+| Ink `#14213D` | Text and headings |
+| Page `#F7F9FC` | Background of the pages |
+| Soft `#E3EBFA` | Cards and panels, such as the sessions |
+| Primary `#1D4ED8` | Buttons and links |
+| Accent `#FBBF24` | Marks the chosen session |
+| Muted `#E5E7EB` | Background of a full session |
+| Error `#B91C1C` | Error messages |
 
 | Text colour | Background colour | Contrast ratio | Measured with |
 | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: |
+| Ink `#14213D` | Page `#F7F9FC` | 15.14:1 | WebAIM Contrast Checker |
+| Ink `#14213D` | Soft `#E3EBFA` | 13.33:1 | WebAIM Contrast Checker |
+| White `#FFFFFF` | Primary `#1D4ED8` | 6.70:1 | WebAIM Contrast Checker |
+| Primary `#1D4ED8` | Page `#F7F9FC` | 6.35:1 | WebAIM Contrast Checker |
+| Ink `#14213D` | Accent `#FBBF24` | 9.56:1 | WebAIM Contrast Checker |
+| Ink `#14213D` | Muted `#E5E7EB` | 12.90:1 | WebAIM Contrast Checker |
+| Error `#B91C1C` | Page `#F7F9FC` | 6.13:1 | WebAIM Contrast Checker |
 
-- **Our fonts and sizes:** TODO:
-- **Why these colours and fonts fit our users:** TODO:
+- **Our fonts and sizes:** Inter (or the system font), headings 28 to 32 px, body text 16 px.
+- **Why these colours and fonts fit our users:** Calm blue and a light background keep long text easy to read for students who study on screen. The amber accent is used only to mark the chosen session, so it stands out. Dark text on every background gives high contrast, also on a phone in daylight.
 
 ## Layout at phone and laptop width
 
