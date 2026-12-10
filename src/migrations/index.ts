@@ -4,6 +4,10 @@ import * as migration_20261004_165222_site_facts from './20261004_165222_site_fa
 import * as migration_20261004_173034_latest_end from './20261004_173034_latest_end';
 import * as migration_20261004_205526_booking_request_id from './20261004_205526_booking_request_id';
 import * as migration_20261004_222941_members_area from './20261004_222941_members_area';
+import * as migration_20261209_172454_remove_example from './20261209_172454_remove_example';
+import * as migration_20261210_130939 from './20261210_130939';
+import * as migration_20261210_153349 from './20261210_153349';
+import * as migration_20261210_161337 from './20261210_161337';
 
 export const migrations = [
   {
@@ -34,6 +38,26 @@ export const migrations = [
   {
     up: migration_20261004_222941_members_area.up,
     down: migration_20261004_222941_members_area.down,
-    name: '20261004_222941_members_area'
+    name: '20261004_222941_members_area',
+  },
+  {
+    up: migration_20261209_172454_remove_example.up,
+    down: migration_20261209_172454_remove_example.down,
+    name: '20261209_172454_remove_example',
+  },
+  {
+    up: migration_20261210_130939.up,
+    down: migration_20261210_130939.down,
+    name: '20261210_130939',
+  },
+  {
+    up: migration_20261210_153349.up,
+    down: migration_20261210_153349.down,
+    name: '20261210_153349',
+  },
+  {
+    up: migration_20261210_161337.up,
+    down: migration_20261210_161337.down,
+    name: '20261210_161337'
   },
 ];

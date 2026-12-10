@@ -7,7 +7,7 @@ import { checkPlaces } from '../tasks/book-slot/capacity'
 // What the check below says when a booking's time slot is deleted while someone is booking it. The
 // booking form (src/tasks/book-slot/createBooking.ts) recognises it by this text, so keep it in this
 // one place.
-export const SLOT_GONE_MESSAGE = 'This time slot no longer exists. Choose another time slot.'
+export const SLOT_GONE_MESSAGE = 'This tutoring session time slot no longer exists. Choose another time slot.'
 
 // One user's booking for one clinic time slot. It holds a name and an e-mail address, so it is private:
 // only editors can see it (and, when the optional members' area is on, the member who made it).
@@ -32,15 +32,14 @@ export const Bookings: CollectionConfig = {
     ],
   },
   fields: [
-    // Every booking belongs to exactly one time slot. A later exercise in the course adds a second
-    // relationship here: repairs.
+    // Every booking belongs to exactly one time slot.
     {
       name: 'timeSlot',
       type: 'relationship',
       relationTo: 'timeSlots',
       required: true,
       admin: {
-        description: 'The clinic time slot this booking is for.',
+        description: 'The tutoring session time slot this booking is for.',
       },
     },
     {

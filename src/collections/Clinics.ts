@@ -1,9 +1,9 @@
+
 import type { CollectionConfig } from 'payload'
 import { publicContent } from '../access'
 import { checkUniqueSlug, preventDependentDeletion } from '../lib/modelIntegrity'
 import { day, slug, startTime } from './fields'
 
-// The Saturday repair clinic: when and where it happens. Its bookable times are in Time Slots.
 export const Clinics: CollectionConfig = {
   slug: 'clinics',
   admin: {
@@ -26,6 +26,25 @@ export const Clinics: CollectionConfig = {
       type: 'text',
       required: true,
     },
+    {
+      name: 'subject',
+      type: 'select',
+      required: true,
+      options: [
+        { label: 'Mathematics', value: 'mathematics' },
+        { label: 'Accounting', value: 'accounting' },
+        { label: 'Statistics', value: 'statistics' },
+        { label: 'Economics', value: 'economics' },
+      ],
+    },
+    {
+      name: 'specificSubject',
+      type: 'relationship',
+      relationTo: 'subjects',
+      admin: {
+        description: 'The specific subject this tutoring session belongs to.',
+      },
+    },
     slug,
     day,
     startTime,
@@ -45,10 +64,6 @@ export const Clinics: CollectionConfig = {
         description: 'If your course gave you a personal code for warm-up 4, put it in this summary.',
       },
     },
-    // Add new clinic fields here, above the time slots list, so they also show above it in /admin.
-
-    // The reverse side (a join) of the one-to-many: one clinic has many time slots. The link is stored
-    // once, in each time slot's "clinic" field.
     {
       name: 'timeSlots',
       type: 'join',
