@@ -40,13 +40,14 @@
 
 @theme {
   /* Colour: the course palette */
-  --color-ink: #001c54;
+  --color-ink: #14213D;
   --color-ink-soft: #46597a;
-  --color-canvas: #ffffff;
+  --color-canvas: 
+  #F7F9FC;
   --color-line: #cdd5e4;
-  --color-link: #0d51d7;
-  --color-focus: #0d51d7;
-  --color-blue-tint: #eaf0fd;
+  --color-link: #1D4ED8;
+  --color-focus: #1D4ED8;
+  --color-blue-tint: #E3EBFA;
 
   --color-mint: #33dfc8;
   --color-mint-tint: #b5ebe4;
@@ -62,7 +63,7 @@
   --color-yellow-wash: #fff9df;
 
   /* The site's signature colour: offsets behind framed items, the marker on the current page. */
-  --color-brand: var(--color-mint);
+  --color-brand: var(--color-yellow);
 
   /* States: a colour for marks, a light background for boxes. The text on them stays ink. */
   --color-success: var(--color-mint);
