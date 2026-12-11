@@ -92,8 +92,8 @@ laptop, the cards are three in a row and the filters stay visible on the left.
 
 | Page | On a phone (390 px wide) | On a laptop (1100 px wide) |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Home | The menu bar is at the top, and below it, everything is neatly and clearly arranged one below the other. | The menu bar is still at the top (various sections side by side), and below that, everything is now side by side and clearly visible. |
+| Booking page | Very small but with everything arranged one below the other still clearly. | More room, very clearly and everything besides eachother. |
 
 ## The principles we applied
 
@@ -164,5 +164,5 @@ first. We kept the starter's form layout, because most of our users reserve on a
 
 </td></tr></table>
 
-- **What differs from the starter:** TODO: layout, fonts, images, words
-- **What we kept from the starter, and why it fits our users:** TODO:
+- **What differs from the starter:** The menu, the logo, the headline and all the words are about tutoring (Tutoring Sessions, Subjects, Tutors). The home page has its own headline and buttons, and a light blue panel in place of the starter's workshop photo.
+- **What we kept from the starter, and why it fits our users:** We kept the booking form and its states (pending, full, failed, saved), because students book on a phone and the form keeps what they typed when a session is full or something goes wrong. We kept the list of sessions with the places left, because a student can see at once which session still has room. We kept the starter's font and button style, because the large buttons and the clear headings are easy to read and tap on a phone.
