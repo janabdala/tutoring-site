@@ -45,10 +45,10 @@ export function MainNav({
                 href={href}
                 aria-current={current}
                 className={cn(
-                  'flex min-h-11 items-center rounded-control px-3 font-semibold text-ink no-underline focus-visible:outline-offset-6',
+                  'flex min-h-11 items-center rounded-xl px-3 font-semibold no-underline transition-colors focus-visible:outline-offset-4',
                   current
-                    ? 'framed rounded-control font-bold [--offset-size:4px]'
-                    : 'border-2 border-transparent hover:bg-blue-tint',
+                    ? 'bg-orange-400 text-indigo-950 font-bold'
+                    : 'border border-transparent text-white hover:bg-violet-900 hover:text-orange-300',
                 )}
               >
                 {label}

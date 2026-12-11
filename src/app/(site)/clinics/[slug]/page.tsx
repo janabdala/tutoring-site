@@ -9,13 +9,11 @@ import { BookingForm } from '@/components/site/BookingForm'
 import { Notice } from '@/components/site/Notice'
 import { PageTitle } from '@/components/site/PageTitle'
 import { ParentLink } from '@/components/site/ParentLink'
-import { formatSlotTime, formatWhen, imageFrom } from '@/lib/format'
+import { formatSlotTime, formatWhen } from '@/lib/format'
 import { membersAreaOn, signedInMember } from '@/lib/membersArea'
 import config from '@/payload.config'
 
 export const dynamic = 'force-dynamic'
-
-const CLINIC_IMAGE = 'clinic-tools'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -30,6 +28,40 @@ const findClinic = cache(async (slug: string) => {
   })
   return found.docs[0]
 })
+
+function getClinicImage(name: string) {
+  const subject = name.toLowerCase()
+
+  if (subject.includes('math')) {
+    return {
+      src: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?w=900',
+      alt: 'Mathematics notes and equations',
+    }
+  }
+
+  if (subject.includes('account')) {
+    return {
+      src: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900',
+      alt: 'Accounting documents and calculator',
+    }
+  }
+
+  if (subject.includes('statistic')) {
+    return {
+      src: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900',
+      alt: 'Statistics and data analysis',
+    }
+  }
+
+  if (subject.includes('econom')) {
+    return {
+      src: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900',
+      alt: 'Economics and financial market data',
+    }
+  }
+
+  return null
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const clinic = await findClinic((await params).slug)
@@ -82,14 +114,6 @@ export default async function ClinicPage({ params }: Props) {
 
   const allFull = slots.length > 0 && slots.every((slot) => slot.placesLeft === 0)
 
-  const picture = (
-    await payload.find({
-      collection: 'media',
-      where: { filename: { contains: CLINIC_IMAGE } },
-      limit: 1,
-    })
-  ).docs[0]
-
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
 
   const member = membersAreaOn()
@@ -107,7 +131,7 @@ export default async function ClinicPage({ params }: Props) {
       <PageTitle
         title={clinic.name}
         intro="Choose a tutoring session and book your place here."
-        image={imageFrom(picture)}
+        image={getClinicImage(clinic.name)}
         className="mt-3 sm:mt-4"
       />
 

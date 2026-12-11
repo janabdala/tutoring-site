@@ -1,15 +1,10 @@
-// What this is: the bottom of every page: what Campus Cycle is, the small print links (with Contact,
-// where the place and the e-mail address are), and one honest line saying the site is a made-up example.
-//
-// It reads nothing from the database on purpose: it is on every page, the "not found" page too, and
-// that page must still work when the database does not answer. That is why the place and the e-mail
-// are on the Contact page (from the Site facts global in /admin), not here.
-//
-// What to change for your own site: the short description, the links and the last line, below.
+
 import Link from 'next/link'
-import { SITE_NAME } from '@/content/campus-cycle'
 
 const LINKS = [
+  { href: '/subjects', label: 'Subjects' },
+  { href: '/tutors', label: 'Tutors' },
+  { href: '/clinics', label: 'Tutoring Sessions' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
   { href: '/privacy', label: 'Privacy' },
@@ -17,25 +12,50 @@ const LINKS = [
 
 export function Footer() {
   return (
-    <footer className="mt-section bg-blue-tint">
-      <div className="mx-auto grid max-w-page gap-block px-gutter py-12 sm:grid-cols-[2fr_1fr]">
-        <div className="grid content-start gap-2">
-          <p className="font-heading text-xl font-black">{SITE_NAME}</p>
-          <p className="max-w-[32ch] text-ink-soft">Tutoring sessions and academic support for university students.</p>
+    <footer className="mt-section bg-indigo-950 text-white">
+      <div className="mx-auto grid max-w-page gap-10 px-gutter py-12 sm:grid-cols-[2fr_1fr]">
+        <div className="grid content-start gap-4">
+          <Link
+            href="/"
+            className="w-fit font-heading text-2xl font-black text-white no-underline"
+          >
+            Study<span className="text-orange-400">Buddy</span>
+          </Link>
+
+          <p className="max-w-[38ch] leading-relaxed text-indigo-200">
+            Learn together. Achieve more. Find the support you need to succeed
+            in your university studies.
+          </p>
         </div>
-        <nav aria-label="Footer" className="grid content-start gap-2">
-          <h2 className="text-sm font-bold tracking-[0.08em] uppercase">More</h2>
-          <ul className="grid gap-1">
+
+        <nav aria-label="Footer" className="grid content-start gap-3">
+          <h2 className="text-sm font-bold uppercase tracking-widest text-orange-400">
+            Quick links
+          </h2>
+
+          <ul className="grid gap-2">
             {LINKS.map(({ href, label }) => (
               <li key={href}>
-                <Link href={href}>{label}</Link>
+                <Link
+                  href={href}
+                  className="text-indigo-100 no-underline transition-colors hover:text-orange-400"
+                >
+                  {label}
+                </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <p className="border-t border-line pt-6 text-sm text-ink-soft sm:col-span-2">
-          {SITE_NAME} is a fictional example site for the course Building better websites. Team code: T12-UT6N.
-        </p>
+
+        <div className="border-t border-violet-800 pt-6 sm:col-span-2">
+          <p className="text-sm leading-relaxed text-indigo-300">
+            StudyBuddy is a fictional example site for the course Building
+            better websites. Team code: T12-UT6N.
+          </p>
+          <p className="mt-2 text-xs text-indigo-400">
+            © {new Date().getFullYear()} StudyBuddy. All rights reserved.
+          </p>
+        </div>
       </div>
     </footer>
   )
