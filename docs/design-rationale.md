@@ -57,26 +57,26 @@ Contrast Checker. We chose a warm background because the library's own posters u
 
 | Colour (its name and value) | What it is used for |
 | --- | --- |
-| Ink `#14213D` | Text and headings |
-| Page `#F7F9FC` | Background of the pages |
-| Soft `#E3EBFA` | Cards and panels, such as the sessions |
-| Primary `#1D4ED8` | Buttons and links |
-| Accent `#FBBF24` | Marks the chosen session |
+| Ink `#312E81` | Text and headings |
+| Page `#F8FAFC` | Background of the pages |
+| Soft `#EEF2FF` | Cards and panels, such as the sessions |
+| Primary `#7C3AED` | Buttons and links |
+| Accent `#F59E0B` | Marks the chosen session |
 | Muted `#E5E7EB` | Background of a full session |
 | Error `#B91C1C` | Error messages |
 
 | Text colour | Background colour | Contrast ratio | Measured with |
 | --- | --- | --- | --- |
-| Ink `#14213D` | Page `#F7F9FC` | 15.14:1 | WebAIM Contrast Checker |
-| Ink `#14213D` | Soft `#E3EBFA` | 13.33:1 | WebAIM Contrast Checker |
-| White `#FFFFFF` | Primary `#1D4ED8` | 6.70:1 | WebAIM Contrast Checker |
-| Primary `#1D4ED8` | Page `#F7F9FC` | 6.35:1 | WebAIM Contrast Checker |
-| Ink `#14213D` | Accent `#FBBF24` | 9.56:1 | WebAIM Contrast Checker |
-| Ink `#14213D` | Muted `#E5E7EB` | 12.90:1 | WebAIM Contrast Checker |
-| Error `#B91C1C` | Page `#F7F9FC` | 6.13:1 | WebAIM Contrast Checker |
+| Ink `#312E81` | Page `#F8FAFC` | 11.96:1 | WebAIM Contrast Checker |
+| Ink `#14213D` | Soft `#E3EBFA` | 10.96:1 | WebAIM Contrast Checker |
+| White `#FFFFFF` | Primary `#7C3AED` | 5.62:1 | WebAIM Contrast Checker |
+| Primary `#7C3AED` | Page `#F8FAFC` | 5.08:1 | WebAIM Contrast Checker |
+| Ink `#312E81` | Accent `#F59E0B` | 6.94:1 | WebAIM Contrast Checker |
+| Ink `#312E81` | Muted `#E5E7EB` | 8.90:1 | WebAIM Contrast Checker |
+| Error `#B91C1C` | Page `#F8FAFC` | 6.23:1 | WebAIM Contrast Checker |
 
-- **Our fonts and sizes:** Inter (or the system font), headings 28 to 32 px, body text 16 px.
-- **Why these colours and fonts fit our users:** Calm blue and a light background keep long text easy to read for students who study on screen. The amber accent is used only to mark the chosen session, so it stands out. Dark text on every background gives high contrast, also on a phone in daylight.
+- **Our fonts and sizes:** Hanken Grotesk (or the system font), headings 28–32 px, body text 16–17 px.
+- **Why these colours and fonts fit our users:** The purple palette gives StudyBuddy its own identity and helps it stand apart from the starter site. The light background keeps long texts easy to read, while the orange accent highlights important actions and the selected session. Dark text and strong contrast improve readability on both phones and laptops.
 
 ## Layout at phone and laptop width
 
@@ -92,8 +92,8 @@ laptop, the cards are three in a row and the filters stay visible on the left.
 
 | Page | On a phone (390 px wide) | On a laptop (1100 px wide) |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Home | The menu bar is at the top, and below it, everything is neatly and clearly arranged one below the other. | The menu bar is still at the top (various sections side by side), and below that, everything is now side by side and clearly visible. |
+| Booking page | Very small but with everything arranged one below the other still clearly. | More room, very clearly and everything besides eachother. |
 
 ## The principles we applied
 
@@ -164,5 +164,5 @@ first. We kept the starter's form layout, because most of our users reserve on a
 
 </td></tr></table>
 
-- **What differs from the starter:** TODO: layout, fonts, images, words
-- **What we kept from the starter, and why it fits our users:** TODO:
+- **What differs from the starter:** The menu, the logo, the headline and all the words are about tutoring (Tutoring Sessions, Subjects, Tutors). The home page has its own headline and buttons, and a light blue panel in place of the starter's workshop photo.
+- **What we kept from the starter, and why it fits our users:** We kept the booking form and its states (pending, full, failed, saved), because students book on a phone and the form keeps what they typed when a session is full or something goes wrong. We kept the list of sessions with the places left, because a student can see at once which session still has room. We kept the starter's font and button style, because the large buttons and the clear headings are easy to read and tap on a phone.
