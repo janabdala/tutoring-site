@@ -1,153 +1,88 @@
-For teams; a learner working alone can delete this file.
-
 # Content and structure
 
-What content your site holds and how it is organised. It is read by everyone who adds a page or a
-field, so the site keeps one structure.
-
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-Write under the title who wrote this document, by first name or GitHub username.
-
-The collection your transactional task saves into is also named in `src/course-check.config.ts`,
-with the text field that names a record: the course's checks read them there. Fill it in when your
-own task replaces the booking example.
+Written by: Mathijs
 
 ## Content inventory
 
-<table width="100%"><tr></tr><tr><td>
+| Item / section | User question | Needed content (including unknowns) | Source | Proposed responsible role | Views | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| Home hero & overview | What is StudyBuddy and how do I start? | Value proposition, primary call-to-action buttons (`Find tutoring sessions`, `Explore subjects`), and 3-step overview (`01 Explore subjects`, `02 Meet our tutors`, `03 Book a session`). | Team project / StudyBuddy concept | Content model and data | `/` | written |
+| Tutoring sessions list & filter | Which tutoring sessions are available and how can I filter by subject? | Filter control (`Filter by subject`, `All subjects`, `Apply filter`), session count, and session cards with schedule, summary, and `Book this session` link. | Seeded StudyBuddy session data | Content model and data | `/clinics` | written |
+| Session detail & booking form | How do I reserve a spot in a specific tutoring session? | Session details (`When`, `Place`), slot selector (`Choose a tutoring session (required)`), `Your name (required)`, `Your e-mail address (required)`, `What would you like help with? (optional)`, and `Book this slot` button. | Seeded StudyBuddy session/slot data | Transactional task | `/clinics/[slug]` (e.g. `/clinics/accounting`) | written |
+| Subjects overview | Which subjects have peer tutoring available? | Subject cards (`Accounting`, `Economics A`, `Economics B`, `Mathematics 1A`, `Mathematics 1B`, `Statistics 1`) with image and short description; linked tutors from the subject side are not yet shown on the public site and need to be added/confirmed with the team. | Seeded StudyBuddy subject data | Informational task | `/subjects` | to write |
+| Tutors overview | Who are the student tutors and which subjects do they cover? | Tutor cards (`Alex Morgan`, `Casey Jordan`, `Jamie Parker`, `Robin Ellis`, `Sam Taylor`) with bio and listed `Subjects`. | Seeded StudyBuddy tutor data | Content model and data | `/tutors` | written |
+| About StudyBuddy | What is the mission of StudyBuddy and how does it work? | Mission, target audience, 4-step explanation (`How it works`), and call-to-action (`Explore tutoring sessions`). | Team project / StudyBuddy concept | Informational task | `/about` | written |
+| Contact & map | Where do sessions take place and how do I reach out? | `.example` contact email, example location (`Example location: UGent bibliotheek Tweekerken`), OpenStreetMap embed and standalone link; note that `hello@campuscycle.example` and workshop/repair clinic wording need cleanup/confirmation with the team. | Team project & OpenStreetMap | Informational task | `/contact` | to write |
+| Privacy & booking confirmation | What happens to my test booking data and how is my reservation confirmed? | Privacy disclosure (booking fields saved, `/admin` access, retention, spam rate-limit IP hash, admin cookies, practice project notice, OpenStreetMap privacy link) and booking confirmation summary (`Booking confirmed!`, `Your booking`). | Team project / starter privacy & booking flow | Transactional task | `/privacy`, `/clinics/[slug]/booked` | written |
 
-**Guidance.** Write one row per piece of content the site needs, and add a row for each further
-piece. Start with the content each user task needs. The columns:
-- **Content:** the piece of content, with anything you do not know about it yet.
-- **User question:** what the user needs to decide or do.
-- **Source:** the evidence you can check the content against.
-- **Kept up to date by:** the role you propose for it.
-- **Pages:** the pages that show it.
-- **Status:** to write, written or checked.
-
-**Example:** Event dates, times and seats. User question: when is it, and is there room? Source: the
-library's events calendar. Kept up to date by: the events coordinator, in `/admin`. Pages: the events
-list and each event's page. Status: checked.
-
-</td></tr></table>
-
-| Content | User question | Source | Kept up to date by (a role) | Pages | Status |
-| --- | --- | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: | TODO: | TODO: to write, written or checked |
-| TODO: | TODO: | TODO: | TODO: | TODO: | TODO: |
+For changing content (sessions, slots, tutors, subjects, and site copy):
+- Proposed editor: Content editor / team member in `/admin` (exact role assignment to be confirmed with the team).
+- Proposed checker: Another team member before hand-in or content update.
+- Review trigger: Schedule changes, new/removed subjects or tutors, or before a hand-in milestone.
+- Publishing check: Verify fields, test/example data rules, and live rendering on the site.
+- Retirement action: Remove or unpublish outdated sessions or slots in `/admin` so users cannot book past or inactive sessions.
 
 ## Content model
 
-<table width="100%"><tr></tr><tr><td>
+StudyBuddy uses collections for its tutoring domain (excluding `users`, `media`, and `pages`):
 
-**Guidance.** Draw the model before you build it. Then write here:
-- each collection with its fields. Your model has at least four collections of your own topic;
-  users, media and pages do not count;
-- each relation between two collections: one-to-many or many-to-many;
-- your one many-to-many relation, and the page that shows it from each side;
-- a picture of your drawing. A photo of a paper drawing is fine.
+- **Subjects:** Subject title (`Accounting`, `Economics A`, `Economics B`, `Mathematics 1A`, `Mathematics 1B`, `Statistics 1`), description, and image.
+- **Tutors:** Tutor name (`Alex Morgan`, `Casey Jordan`, `Jamie Parker`, `Robin Ellis`, `Sam Taylor`), bio, and linked subjects.
+- **Tutoring Sessions / Clinics:** Session title/course, schedule/time summary, short description, location, and relation to subject/tutors (exact internal collection/field names to be confirmed with the team).
+- **Time Slots / Sessions availability:** Date/time slot and remaining places for a tutoring session.
+- **Bookings:** Chosen time slot/session, student name, student e-mail address, and optional help note (`What would you like help with?`).
 
-Upload the picture to the `docs/` folder on GitHub (**Add file**, then **Upload files**), and show
-it with a line such as `![Our content model](content-model.jpg)`. Give the file a name without
-spaces, and write that name with the same capitals. Keep faces and names out of the photo.
+### Relations and many-to-many
+- **Tutors <-> Subjects (many-to-many):** Tutors can teach multiple subjects (for example, `Alex Morgan` lists `Mathematics 1A` and `Mathematics 1B`; `Casey Jordan` lists `Mathematics 1A`, `Mathematics 1B`, and `Accounting`), and each subject can be taught by multiple tutors.
+- **Shown from both sides on the public site:** The tutor side is currently visible on `/tutors` (`Meet our tutors`, listing `Subjects` under each tutor). On `/subjects` (`Explore our subjects`), subjects are not clickable and linked tutors are not yet displayed on the public site (needs confirmation/implementation with the team so both sides are visible publicly).
 
-**Example:** Events: title, date, start time, seats, age group. Speakers: name, short biography.
-Rooms: name, floor. Reservations: name, e-mail address. Each event takes place in one room, and
-each reservation is for one event (both one-to-many). Events and speakers are many-to-many: each
-event's page lists its speakers, and each speaker's page lists their events.
-
-</td></tr></table>
-
-| Collection | Its fields |
-| --- | --- |
-| TODO: | TODO: |
-| TODO: | TODO: |
-| TODO: | TODO: |
-| TODO: | TODO: |
-
-| Relation between | One-to-many or many-to-many |
-| --- | --- |
-| TODO: two collections | TODO: |
-| TODO: two collections | TODO: |
-
-- **Our many-to-many:** TODO: the two collections, and the page that shows it from each side
-- **Our drawing:** TODO: the line that shows the picture
+### Content model diagram
+![StudyBuddy content model](content-model-studybuddy.jpg)
 
 ## Sitemap
 
-<table width="100%"><tr></tr><tr><td>
+Counting pages reachable via links from Home (7 counting pages):
+1. **Home** (`/`) — Linked to/from main navigation, `Find tutoring sessions`, `Explore subjects`, `Browse subjects`, `Meet the tutors`, `View sessions`, and footer links — Introduces StudyBuddy and routes students to sessions, subjects, and tutors.
+2. **Tutoring Sessions** (`/clinics`) — Linked from header, Home, `About`, and footer — Lists available tutoring sessions and provides subject filtering (`Filter by subject` + `Apply filter`).
+3. **Session detail & booking page** (`/clinics/[slug]`, e.g. `/clinics/accounting`; single-record template counted once) — Linked from session cards via `Book this session` (and session title) — Displays session details and the `Book your place` reservation form.
+4. **Subjects** (`/subjects`) — Linked from header, Home, and footer — Lists available subjects with descriptions and images.
+5. **Tutors** (`/tutors`) — Linked from header, Home, and footer — Lists student tutors, their bios, and their subjects.
+6. **About** (`/about`) — Linked from footer — Explains StudyBuddy's mission, audience, and how booking works.
+7. **Contact** (`/contact`) — Linked from header and footer — Shows contact email, example location (`UGent bibliotheek Tweekerken`), and OpenStreetMap.
 
-**Guidance.** List your 6 to 9 pages in the first table, one row each. A page counts when a user can
-reach it from the home page through links. A page that shows one record, such as each event's own
-page, counts once. The three pages in the second table do not count towards the 6 to 9: give their
-addresses.
-
-**Example:** Events (`/events`): the list of coming events, with its filters. It leads to each
-event's page (`/events/<slug>`), which shows the seats left and the reservation form.
-
-</td></tr></table>
-
-| Page | Address | Its job | Leads to |
-| --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: | TODO: |
-
-| Page that does not count | Address |
-| --- | --- |
-| The confirmation page | TODO: |
-| The privacy page | TODO: |
-| The not-found page | TODO: what a user sees at an address that does not exist |
+Non-counting pages (listed separately, do not count toward the 6–9 total):
+- **Booking confirmation** (`/clinics/[slug]/booked`) — Shown after submitting a valid booking (`Booking confirmed!`), with links `Back to the session` and `Home`.
+- **Privacy** (`/privacy`) — Linked from footer — Explains data handling, cookies, practice project rules, and OpenStreetMap privacy.
+- **Not found (404)** — Shown for non-existent routes.
 
 ## Navigation labels
 
-<table width="100%"><tr></tr><tr><td>
+- Top navigation bar: `StudyBuddy` (brand link), `Home`, `Tutoring Sessions`, `Subjects`, `Tutors`, `Contact`.
+- Footer `QUICK LINKS`: `Subjects`, `Tutors`, `Tutoring Sessions`, `About`, `Contact`, `Privacy`.
 
-**Guidance.** List the words in your main menu, in the order they appear. Choose the words your
-users use, and give your reason where a choice was not obvious.
+## User tasks
 
-**Example:** "Home", "What's on", "Speakers", "Visit us", "About". We chose "What's on" over
-"Events" because users ask the library's desk "what's on this week?".
+### Task 1 (Primary, transactional): Book a tutoring session slot
 
-</td></tr></table>
+1. **Page:** Home (`/`)
+   - **What the user does:** Click (or press Enter/Space on) `Find tutoring sessions` (or `View sessions`).
+   - **What they see next:** The `Tutoring Sessions` page (`/clinics`) showing the subject filter and the list of available tutoring sessions.
+2. **Page:** Tutoring Sessions (`/clinics`)
+   - **What the user does:** Select a session and click (or activate via keyboard) `Book this session`.
+   - **What they see next:** The session detail and booking page (`/clinics/[slug]`, for example `/clinics/accounting`) with `About this session`, `Session details`, and the `Book your place` form.
+3. **Page:** Session detail & booking page (`/clinics/[slug]`)
+   - **What the user does:** Select an available slot under `Choose a tutoring session (required)`, fill in `Your name (required)` and `Your e-mail address (required)` (using made-up test details), optionally enter text in `What would you like help with? (optional)`, and click `Book this slot`.
+   - **What they see next:** The confirmation screen (`/clinics/[slug]/booked`) titled `Booking confirmed!` with `Your booking` details (`Tutoring session`, `Time`, `Location`) and links `Back to the session` and `Home`.
 
-- **The words in our main menu:** TODO: in the order they appear
-- **Why users will understand these words:** TODO:
+**Task outcome:** The user reserves a spot in a tutoring session using test details and sees the `Booking confirmed!` summary on screen.
 
-## Each user task, step by step
+### Task 2 (Secondary, finding): Filter tutoring sessions by subject
 
-<table width="100%"><tr></tr><tr><td>
+1. **Page:** Home (`/`)
+   - **What the user does:** Click (or activate via keyboard) `Find tutoring sessions` (or `View sessions`).
+   - **What they see next:** The `Tutoring Sessions` page (`/clinics`) showing `Filter by subject` (`All subjects`) and `Apply filter`.
+2. **Page:** Tutoring Sessions (`/clinics`)
+   - **What the user does:** Open the `Filter by subject` dropdown, choose a subject, and click `Apply filter`.
+   - **What they see next:** The updated session count and the filtered list of tutoring sessions matching the chosen subject.
 
-**Guidance.** Write a numbered list per task, and add a line for each step. Each step names the
-page, what the user does and what they see next. The last step is the outcome of the task. Use the
-words your buttons and links show: someone who has never seen your site must be able to follow the
-steps on the live site without asking you.
-
-**Example:** Task 1: reserve a seat.
-1. On the home page, the user chooses "What's on" in the menu.
-2. The events list shows the coming events. The user opens "Meet the author".
-3. The event's page shows "12 seats left" and the reservation form.
-4. The user fills in a name and an e-mail address, and chooses **Reserve my seat**.
-5. The confirmation says: "Your seat is reserved. This is a practice project: use made-up details."
-
-</td></tr></table>
-
-**Task 1:** TODO: the name of your primary task
-
-1. TODO: the page, what the user does, and what they see next
-2. TODO: the next step
-3. TODO: the last step, which is the outcome of the task
-
-**Task 2:** TODO: the name of your second task
-
-1. TODO: the page, what the user does, and what they see next
-2. TODO: the next step
-3. TODO: the last step, which is the outcome of the task
+**Task outcome:** The user narrows down the displayed tutoring sessions to a chosen subject so they can find relevant sessions faster.
