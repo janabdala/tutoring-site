@@ -37,7 +37,7 @@ StudyBuddy uses collections for its tutoring domain (excluding `users`, `media`,
 - **Shown from both sides on the public site:** The tutor side is currently visible on `/tutors` (`Meet our tutors`, listing `Subjects` under each tutor). On `/subjects` (`Explore our subjects`), subjects are not clickable and linked tutors are not yet displayed on the public site (needs confirmation/implementation with the team so both sides are visible publicly).
 
 ### Content model diagram
-![StudyBuddy content model](content-model-studybuddy.jpg)
+![StudyBuddy content model](content-model-studybuddy.jpg.jpeg)
 
 ## Sitemap
 
