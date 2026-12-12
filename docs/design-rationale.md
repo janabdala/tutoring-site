@@ -2,6 +2,8 @@ For teams; a learner working alone can delete this file.
 
 # Design rationale
 
+Written by Gilles, Jan, Mathijs, Ward
+
 Why your site looks and behaves the way it does. It is read by whoever changes the design later, so
 they know what each choice protects.
 
@@ -57,26 +59,26 @@ Contrast Checker. We chose a warm background because the library's own posters u
 
 | Colour (its name and value) | What it is used for |
 | --- | --- |
-| Ink `#312E81` | Text and headings |
-| Page `#F8FAFC` | Background of the pages |
-| Soft `#EEF2FF` | Cards and panels, such as the sessions |
-| Primary `#7C3AED` | Buttons and links |
-| Accent `#F59E0B` | Marks the chosen session |
-| Muted `#E5E7EB` | Background of a full session |
-| Error `#B91C1C` | Error messages |
+| Ink `#312E81` | Text, headings, frames and button background |
+| Canvas `#F8FAFC` | Background of the pages |
+| Blue tint `#EEF2FF` | Panels and calm backgrounds, such as the home page panel |
+| Link `#7C3AED` | Links and the keyboard focus ring |
+| Ink soft `#46597A` | Secondary text |
+| Brand `#F59E0B` | The solid offset behind framed items and the marker of the current page |
 
 | Text colour | Background colour | Contrast ratio | Measured with |
 | --- | --- | --- | --- |
-| Ink `#312E81` | Page `#F8FAFC` | 11.96:1 | WebAIM Contrast Checker |
-| Ink `#14213D` | Soft `#E3EBFA` | 10.96:1 | WebAIM Contrast Checker |
-| White `#FFFFFF` | Primary `#7C3AED` | 5.62:1 | WebAIM Contrast Checker |
-| Primary `#7C3AED` | Page `#F8FAFC` | 5.08:1 | WebAIM Contrast Checker |
-| Ink `#312E81` | Accent `#F59E0B` | 6.94:1 | WebAIM Contrast Checker |
-| Ink `#312E81` | Muted `#E5E7EB` | 8.90:1 | WebAIM Contrast Checker |
-| Error `#B91C1C` | Page `#F8FAFC` | 6.23:1 | WebAIM Contrast Checker |
+| Ink `#312E81` | Canvas `#F8FAFC` | 10.92:1 | WebAIM Contrast Checker |
+| Ink `#312E81` | Blue tint `#EEF2FF` | 10.21:1 | WebAIM Contrast Checker |
+| Canvas `#F8FAFC` | Ink `#312E81` | 10.92:1 | WebAIM Contrast Checker |
+| Link `#7C3AED` | Canvas `#F8FAFC` | 5.45:1 | WebAIM Contrast Checker |
+| Link `#7C3AED` | Blue tint `#EEF2FF` | 5.09:1 | WebAIM Contrast Checker |
+| Ink soft `#46597A` | Canvas `#F8FAFC` | 6.76:1 | WebAIM Contrast Checker |
+| Ink `#312E81` | Brand `#F59E0B` | 5.31:1 | WebAIM Contrast Checker |
 
-- **Our fonts and sizes:** Hanken Grotesk (or the system font), headings 28–32 px, body text 16–17 px.
+- **Our fonts and sizes:** Hanken Grotesk (or the system font as a back-up). Body text is 17 px, headings run from 24 px up to about 72 px for the main headline and grow with the window width.
 - **Why these colours and fonts fit our users:** We chose a purple and orange colour palette to give StudyBuddy a unique and recognisable identity. The dark purple creates a professional appearance, while the orange accents highlight important buttons and navigation elements. The light background makes the content easier to read. We use large headings and readable fonts because our target audience consists mainly of university students who need to find information quickly. The consistent colours and typography make the website easier to navigate on both phones and laptops.
+  
 ## Layout at phone and laptop width
 
 <table width="100%"><tr></tr><tr><td>
@@ -170,4 +172,4 @@ first. We kept the starter's form layout, because most of our users reserve on a
 </td></tr></table>
 
 - **What differs from the starter:** We redesigned the website to create a unique identity for StudyBuddy. We introduced a purple and orange colour palette, a custom StudyBuddy logo, a redesigned navigation bar and a new homepage with the headline "Learn together. Achieve more." The homepage includes three information cards that guide students through exploring subjects, meeting tutors and booking tutoring sessions. We also redesigned the session pages with subject-specific images, clearer headings, improved spacing and visually distinct sections for session information and booking. The navigation bar highlights the current page, making it easier for students to understand where they are on the website. We added custom buttons with orange accents and used different background colours to separate important sections. The footer was customised with the StudyBuddy branding and navigation links. These changes make the website more recognisable, visually consistent and easier for students to navigate.
-- **What we kept from the starter, and why it fits our users:** We kept the basic booking functionality because it allows students to reserve tutoring sessions in a simple way. We also kept the different booking states, such as pending, full, failed and saved, because they provide useful feedback during the reservation process. We kept the session availability information because students need to know which tutoring sessions still have available places. We also kept the general structure of the booking form because it is simple and familiar to users. However, we adapted the colours, layout, typography, images, navigation and content to match the StudyBuddy identity. Our main goal was to create a website that is clear, accessible and easy to use for university students looking for academic support.
+- **What we kept from the starter, and why it fits our users:** We kept the basic booking functionality because it allows students to reserve tutoring sessions in a simple way. We also kept the different booking states, such as pending, full, failed and saved, because they provide useful feedback during the reservation process. We kept the session availability information because students need to know which tutoring sessions still have available places. We also kept the general structure of the booking form because it is simple and familiar to users. However, we adapted the colours, layout, images, navigation and content to match the StudyBuddy identity. Our main goal was to create a website that is clear, accessible and easy to use for university students looking for academic support.
