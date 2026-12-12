@@ -1,6 +1,6 @@
-
 import type { Metadata } from 'next'
 import { getPayload } from 'payload'
+import { ButtonLink } from '@/components/site/ButtonLink'
 import { FramedCard } from '@/components/site/FramedCard'
 import { PageTitle } from '@/components/site/PageTitle'
 import config from '@/payload.config'
@@ -57,6 +57,15 @@ export default async function SubjectsPage() {
     })
   ).docs
 
+  const tutors = (
+    await payload.find({
+      collection: 'tutors',
+      sort: 'name',
+      limit: 100,
+      depth: 1,
+    })
+  ).docs
+
   return (
     <div className="pb-6">
       <PageTitle
@@ -70,6 +79,18 @@ export default async function SubjectsPage() {
         <ul className="grid gap-6 sm:grid-cols-2">
           {subjects.map((subject) => {
             const image = getSubjectImage(subject.name)
+            const matchedTutors = tutors.filter((tutor) =>
+              Array.isArray(tutor.subjects)
+                ? tutor.subjects.some((item) =>
+                    typeof item === 'number' || typeof item === 'string'
+                      ? item === subject.id
+                      : item.id === subject.id,
+                  )
+                : false,
+            )
+            const sessionsHref = subject.slug
+              ? `/clinics?subject=${encodeURIComponent(subject.slug)}`
+              : '/clinics'
 
             return (
               <li key={subject.id}>
@@ -87,6 +108,28 @@ export default async function SubjectsPage() {
                     />
                   )}
                   <p>{subject.description}</p>
+
+                  <div>
+                    <p className="font-semibold">Tutors:</p>
+                    {matchedTutors.length > 0 ? (
+                      <ul className="list-disc pl-6">
+                        {matchedTutors.map((tutor) => (
+                          <li key={tutor.id}>{tutor.name}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p>Tutor information coming soon.</p>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap gap-3 pt-1">
+                    <ButtonLink href={sessionsHref} className="w-fit">
+                      View sessions &amp; book
+                    </ButtonLink>
+                    <ButtonLink href="/tutors" className="w-fit">
+                      Meet tutors
+                    </ButtonLink>
+                  </div>
                 </FramedCard>
               </li>
             )
