@@ -76,8 +76,7 @@ Contrast Checker. We chose a warm background because the library's own posters u
 | Error `#B91C1C` | Page `#F8FAFC` | 6.23:1 | WebAIM Contrast Checker |
 
 - **Our fonts and sizes:** Hanken Grotesk (or the system font), headings 28–32 px, body text 16–17 px.
-- **Why these colours and fonts fit our users:** The purple palette gives StudyBuddy its own identity and helps it stand apart from the starter site. The light background keeps long texts easy to read, while the orange accent highlights important actions and the selected session. Dark text and strong contrast improve readability on both phones and laptops.
-
+- **Why these colours and fonts fit our users:** We chose a purple and orange colour palette to give StudyBuddy a unique and recognisable identity. The dark purple creates a professional appearance, while the orange accents highlight important buttons and navigation elements. The light background makes the content easier to read. We use large headings and readable fonts because our target audience consists mainly of university students who need to find information quickly. The consistent colours and typography make the website easier to navigate on both phones and laptops.
 ## Layout at phone and laptop width
 
 <table width="100%"><tr></tr><tr><td>
@@ -92,8 +91,12 @@ laptop, the cards are three in a row and the filters stay visible on the left.
 
 | Page | On a phone (390 px wide) | On a laptop (1100 px wide) |
 | --- | --- | --- |
-| Home | The menu bar is at the top, and below it, everything is neatly and clearly arranged one below the other. | The menu bar is still at the top (various sections side by side), and below that, everything is now side by side and clearly visible. |
-| Booking page | Very small but with everything arranged one below the other still clearly. | More room, very clearly and everything besides eachother. |
+| Home | The content is arranged vertically. The introduction, buttons and information cards appear one below another. | The navigation is displayed horizontally. The introduction is shown in a large section, followed by three information cards next to each other. |
+| Tutoring Sessions | Sessions are displayed in a single column so students can easily browse them. | Sessions are displayed in a wider layout, allowing students to compare available tutoring sessions. |
+| Subjects | Subjects are arranged vertically for easy reading and navigation. | Subjects are displayed in a wider layout, making better use of the available screen space. |
+| Tutors | Tutor information is arranged vertically to fit smaller screens. | Tutor information uses the wider screen to display content more efficiently, but the tutors are still below eachother. |
+| Contact | Contact information and form fields are arranged vertically. | Contact information and form elements have more space and are easier to scan. |
+| Booking page | The session information and booking form are arranged vertically. | The session description and booking form are displayed alongside the session details. |
 
 ## The principles we applied
 
@@ -117,9 +120,11 @@ events list and on each event's page.
 
 | Principle | What we did | Where it shows on our site |
 | --- | --- | --- |
-| Visibility of system status | Each session says how many places are left, for example "2 places left" | The session list and the booking page |
-| Signifiers | A session with room looks like a button. A full session says "Full" and is no longer a button. Colour is never the only signal | The session list |
-| Error prevention | The form lets a student choose only sessions that still have room | The booking form |
+| Visibility of system status | Each tutoring session shows how many places are still available. Students can immediately see whether they can book a session. | The tutoring sessions list and booking page |
+| Signifiers | Buttons have a clear shape and contrasting colours. Full sessions are labelled "Full" so students understand that they cannot select them. Colour is never the only signal. | Navigation, session cards and booking page |
+| Error prevention | Students can only select sessions that still have available places. Required fields help prevent incomplete bookings. | The booking form |
+| Fitts's Law | We use large buttons with enough spacing so students can easily click or tap them, especially on smaller screens. | Homepage buttons, navigation and booking form |
+| Consistency | We use the same colours, typography, navigation structure and button styles throughout the website. | All pages |
 
 ## Forms and feedback
 
@@ -147,7 +152,7 @@ event is full, the event now shows "Full", and the name and e-mail address stay 
 | Empty | Name and e-mail are required, the note is optional. Every field has a visible label |
 | Pending | The button says "Saving your booking…" and cannot be pressed again until the answer is back |
 | Invalid | A box at the top says which fields to check, a message under each field says what to change, and everything the student typed stays |
-| Full | "This slot is full. Choose another time." The details stay, so the student can choose another session |
+| Full | The booking form is replaced by a yellow warning box labelled "FULLY BOOKED". The message says "All places in this session have been booked." Students are advised to check the page again later because a place may become available if someone cancels. |
 | Failed | "Your booking was not saved because of a problem on our side. Please try again in a minute." The details stay. If no answer comes back, the form says it cannot tell whether the booking was saved, and pressing the button again books only once |
 | Repeated | Pressing the button twice never makes two bookings |
 | Saved | "Your booking is saved." The confirmation says that no one will contact the student, because the site sends no e-mail |
@@ -164,5 +169,5 @@ first. We kept the starter's form layout, because most of our users reserve on a
 
 </td></tr></table>
 
-- **What differs from the starter:** The menu, the logo, the headline and all the words are about tutoring (Tutoring Sessions, Subjects, Tutors). The home page has its own headline and buttons, and a light blue panel in place of the starter's workshop photo.
-- **What we kept from the starter, and why it fits our users:** We kept the booking form and its states (pending, full, failed, saved), because students book on a phone and the form keeps what they typed when a session is full or something goes wrong. We kept the list of sessions with the places left, because a student can see at once which session still has room. We kept the starter's font and button style, because the large buttons and the clear headings are easy to read and tap on a phone.
+- **What differs from the starter:** We redesigned the website to create a unique identity for StudyBuddy. We introduced a purple and orange colour palette, a custom StudyBuddy logo, a redesigned navigation bar and a new homepage with the headline "Learn together. Achieve more." The homepage includes three information cards that guide students through exploring subjects, meeting tutors and booking tutoring sessions. We also redesigned the session pages with subject-specific images, clearer headings, improved spacing and visually distinct sections for session information and booking. The navigation bar highlights the current page, making it easier for students to understand where they are on the website. We added custom buttons with orange accents and used different background colours to separate important sections. The footer was customised with the StudyBuddy branding and navigation links. These changes make the website more recognisable, visually consistent and easier for students to navigate.
+- **What we kept from the starter, and why it fits our users:** We kept the basic booking functionality because it allows students to reserve tutoring sessions in a simple way. We also kept the different booking states, such as pending, full, failed and saved, because they provide useful feedback during the reservation process. We kept the session availability information because students need to know which tutoring sessions still have available places. We also kept the general structure of the booking form because it is simple and familiar to users. However, we adapted the colours, layout, typography, images, navigation and content to match the StudyBuddy identity. Our main goal was to create a website that is clear, accessible and easy to use for university students looking for academic support.
