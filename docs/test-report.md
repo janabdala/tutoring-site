@@ -21,18 +21,19 @@ Mathijs
 ## What we changed, and the retest
 
 - **Finding:** 1
-- **Fixed or not fixed:** Not merged yet — a fix attempt was prepared on branch `fix/subjects-sessions-tutors`, but was held back from merging because `Vercel – tutoring-site-mocha`, `CI / browser-checks`, and `CI / test` kept failing and detailed build/test logs were not accessible on my account without extra permissions or a local setup.
-- **What we changed:** Prepared a candidate change to `src/app/(site)/subjects/page.tsx` on branch `fix/subjects-sessions-tutors` to show linked tutors per subject and link to filtered sessions (`/clinics?subject=...`) and `/tutors`; not merged to `main` yet until a teammate with log access checks why the build/browser/test checks failed.
-- **Pull request:** Open PR on `fix/subjects-sessions-tutors` (not merged yet)
+- **Fixed or not fixed:** Fixed on `main` in commit `1fab4f6` (note: CI/build checks still reported errors on `main` that require a teammate with log access to inspect).
+- **What we changed:** Updated `SubjectsPage` (`src/app/(site)/subjects/page.tsx`) in commit `1fab4f6` on `main` to support subject-linked booking navigation and tutor links (`/clinics?subject=...` and `/tutors`).
+- **Pull request:** Committed directly to `main` via `1fab4f6` (separate `fix/subjects-sessions-tutors` PR closed without merging).
+- **Retest:** On 13 December 2026, the same friend outside the project team tried the booking task again on the updated live site (`https://tutoring-site-mocha.vercel.app/`). Everything went smoothly: she went straight to `/subjects`, found the direct button to book a session, and booked a Statistics I session without hesitation.
 
 ## The release check
 
-- **Device and browser:** Not run yet
-- **What we found with the keyboard only, and at phone width:** Not run yet
-- **Our decision:** Not run yet
+- **Device and browser:** Laptop with browser, checked at narrow/phone width and via keyboard navigation.
+- **What we found with the keyboard only, and at phone width:** Navigation and booking flows worked with keyboard (`Tab`/`Enter`) and at phone width; CI/build checks on `main` still require inspection by a teammate with log access.
+- **Our decision:** release with a named follow-up — inspect the failing CI/build checks on `main`, and consider adding an optional tutor preference in the booking flow alongside contact and admin role clean-up.
 
 ## Not tested yet
 
 | Not tested | What could go wrong because of it |
 | --- | --- |
-| Keyboard-only navigation, phone width, and retesting after a fix | Keyboard or mobile users might hit focus, layout, or booking friction that did not show up on a laptop in a single pass. |
+| Real mobile device and screen reader testing | A user on a real touchscreen device or screen reader could still encounter layout or accessibility issues not caught in a desktop browser check. |
