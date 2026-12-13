@@ -1,6 +1,6 @@
-
 import type { Metadata } from 'next'
 import { getPayload } from 'payload'
+import { ButtonLink } from '@/components/site/ButtonLink'
 import { FramedCard } from '@/components/site/FramedCard'
 import { PageTitle } from '@/components/site/PageTitle'
 import config from '@/payload.config'
@@ -46,6 +46,23 @@ function getSubjectImage(name: string) {
   return null
 }
 
+function tutorHasSubject(
+  tutorSubjects: unknown,
+  subjectId: string | number,
+): boolean {
+  if (!Array.isArray(tutorSubjects)) return false
+
+  return tutorSubjects.some((item) => {
+    if (typeof item === 'string' || typeof item === 'number') {
+      return String(item) === String(subjectId)
+    }
+    if (item && typeof item === 'object' && 'id' in item) {
+      return String((item as { id?: unknown }).id) === String(subjectId)
+    }
+    return false
+  })
+}
+
 export default async function SubjectsPage() {
   const payload = await getPayload({ config })
 
@@ -54,6 +71,15 @@ export default async function SubjectsPage() {
       collection: 'subjects',
       sort: 'name',
       limit: 50,
+    })
+  ).docs
+
+  const tutors = (
+    await payload.find({
+      collection: 'tutors',
+      sort: 'name',
+      limit: 100,
+      depth: 1,
     })
   ).docs
 
@@ -70,6 +96,16 @@ export default async function SubjectsPage() {
         <ul className="grid gap-6 sm:grid-cols-2">
           {subjects.map((subject) => {
             const image = getSubjectImage(subject.name)
+            const matchedTutors = tutors.filter((tutor) =>
+              tutorHasSubject(tutor.subjects, subject.id),
+            )
+            const slugValue =
+              typeof subject.slug === 'string' && subject.slug.length > 0
+                ? subject.slug
+                : ''
+            const sessionsHref = slugValue
+              ? `/clinics?subject=${encodeURIComponent(slugValue)}`
+              : '/clinics'
 
             return (
               <li key={subject.id}>
@@ -87,6 +123,28 @@ export default async function SubjectsPage() {
                     />
                   )}
                   <p>{subject.description}</p>
+
+                  <div>
+                    <p className="font-semibold">Tutors:</p>
+                    {matchedTutors.length > 0 ? (
+                      <ul className="list-disc pl-6">
+                        {matchedTutors.map((tutor) => (
+                          <li key={tutor.id}>{tutor.name}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p>Tutor information coming soon.</p>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap gap-3 pt-1">
+                    <ButtonLink href={sessionsHref} className="w-fit">
+                      View sessions &amp; book
+                    </ButtonLink>
+                    <ButtonLink href="/tutors" className="w-fit">
+                      Meet tutors
+                    </ButtonLink>
+                  </div>
                 </FramedCard>
               </li>
             )
