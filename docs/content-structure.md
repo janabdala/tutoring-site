@@ -60,7 +60,7 @@ Non-counting pages (listed separately, do not count toward the 6–9 total):
 - Top navigation bar: `StudyBuddy` (brand link), `Home`, `Tutoring Sessions`, `Subjects`, `Tutors`, `Contact`.
 - Footer `QUICK LINKS`: `Subjects`, `Tutors`, `Tutoring Sessions`, `About`, `Contact`, `Privacy`.
 
-## User tasks
+## Each user task, step by step
 
 ### Task 1 (Primary, transactional): Book a tutoring session slot
 
