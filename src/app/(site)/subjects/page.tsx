@@ -90,10 +90,10 @@ export default async function SubjectsPage() {
         intro="Find support for your university courses. StudyBuddy connects you with fellow students who can help you understand difficult topics and prepare for exams."
       />
 
-      {subjects.length === 0 ? (
+    {subjects.length === 0 ? (
         <p>There are currently no subjects available.</p>
       ) : (
-        <ul className="grid gap-6 sm:grid-cols-2">
+        <ul aria-label="Subjects list" className="grid gap-6 sm:grid-cols-2">
           {subjects.map((subject) => {
             const image = getSubjectImage(subject.name)
             const matchedTutors = tutors.filter((tutor) =>
