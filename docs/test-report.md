@@ -23,7 +23,7 @@ Mathijs
 - **Finding:** 1
 - **Fixed or not fixed:** Fixed on `main` in commit `1fab4f6` (note: CI/build checks still reported errors on `main` that require a teammate with log access to inspect).
 - **What we changed:** Updated `SubjectsPage` (`src/app/(site)/subjects/page.tsx`) in commit `1fab4f6` on `main` to support subject-linked booking navigation and tutor links (`/clinics?subject=...` and `/tutors`).
-- - **Pull request:** #6 (follow-up PR after initial direct commit `1fab4f6` on `main`; earlier draft PR on `fix/subjects-sessions-tutors` was closed without merging)
+- **Pull request:** #6 (follow-up PR after initial direct commit `1fab4f6` on `main`; earlier draft PR on `fix/subjects-sessions-tutors` was closed without merging)
 - **Retest:** On 13 December 2026, the same friend outside the project team tried the booking task again on the updated live site (`https://tutoring-site-mocha.vercel.app/`). Everything went smoothly: she went straight to `/subjects`, found the direct button to book a session, and booked a Statistics I session without hesitation.
 
 ## The release check
