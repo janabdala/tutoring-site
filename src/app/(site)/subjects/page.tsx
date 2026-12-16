@@ -142,8 +142,8 @@ export default async function SubjectsPage() {
                       View sessions &amp; book
                     </ButtonLink>
                     <ButtonLink href="/tutors" className="w-fit">
-                      Meet tutors
-                    </ButtonLink>
+                   Meet all tutors
+                 </ButtonLink>
                   </div>
                 </FramedCard>
               </li>
