@@ -3,7 +3,7 @@ import { ButtonLink } from '@/components/site/ButtonLink'
 
 export default function HomePage() {
   return (
-    <main className="grid gap-12 py-10">
+    <div className="grid gap-12 py-10">
       <section className="grid gap-6 rounded-3xl bg-indigo-950 px-8 py-12 text-white sm:px-14 sm:py-16">
         <p className="font-semibold uppercase tracking-widest text-orange-400">
           Welcome to StudyBuddy
@@ -73,6 +73,6 @@ export default function HomePage() {
           </ButtonLink>
         </div>
       </section>
-    </main>
+    </div>
   )
 }
