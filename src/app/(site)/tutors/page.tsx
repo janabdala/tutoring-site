@@ -4,12 +4,13 @@ import { getPayload } from 'payload'
 import { FramedCard } from '@/components/site/FramedCard'
 import { PageTitle } from '@/components/site/PageTitle'
 import config from '@/payload.config'
+import Link from 'next/link'
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Our Tutors',
-  description: 'Meet the student tutors at StuddyBuddy.',
+  description: 'Meet the student tutors at StudyBuddy.',
 }
 
 export default async function TutorsPage() {
@@ -46,11 +47,15 @@ export default async function TutorsPage() {
                 <p className="font-semibold">Subjects:</p>
                 {Array.isArray(tutor.subjects) && tutor.subjects.length > 0 ? (
                   <ul className="list-disc pl-6">
-                    {tutor.subjects.map((subject) => (
-                      <li key={typeof subject === 'number' ? subject : subject.id}>
-                        {typeof subject === 'number' ? 'Subject' : subject.name}
-                      </li>
-                    ))}
+                                        {tutor.subjects.map((subject) =>
+                      typeof subject === 'number' ? (
+                        <li key={subject}>Subject</li>
+                      ) : (
+                        <li key={subject.id}>
+                          <Link href="/subjects">{subject.name}</Link>
+                        </li>
+                      ),
+                    )}
                   </ul>
                 ) : (
                   <p>Subject information coming soon.</p>
