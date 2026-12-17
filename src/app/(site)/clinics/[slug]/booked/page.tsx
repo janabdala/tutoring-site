@@ -78,7 +78,7 @@ export default async function BookedPage({ params, searchParams }: Props) {
         <PageTitle title="Booking confirmation" tone="yellow" />
         <Notice tone="warning" label="Please note" className="max-w-3xl">
           <p className="font-heading text-xl font-extrabold">
-            We can't show this booking confirmation.
+                    We can&apos;t show this booking confirmation.
           </p>
           <p>
             The link may be incomplete or out of date. The tutoring session
