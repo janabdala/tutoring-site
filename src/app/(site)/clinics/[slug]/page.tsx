@@ -1,4 +1,3 @@
-
 import { randomUUID } from 'node:crypto'
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
@@ -116,17 +115,11 @@ export default async function ClinicPage({ params }: Props) {
 
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
 
-  const member = membersAreaOn()
-    ? await signedInMember(payload, await headers())
-    : null
+  const member = membersAreaOn() ? await signedInMember(payload, await headers()) : null
 
   return (
     <article className="pb-6">
-      <ParentLink
-        href="/clinics"
-        label="Tutoring Sessions"
-        current={clinic.name}
-      />
+      <ParentLink href="/clinics" label="Tutoring Sessions" current={clinic.name} />
 
       <PageTitle
         title={clinic.name}
@@ -151,9 +144,7 @@ export default async function ClinicPage({ params }: Props) {
             {facts.place && (
               <>
                 <dt className="text-ink-soft">Place</dt>
-                <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">
-                  {facts.place}
-                </dd>
+                <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">{facts.place}</dd>
               </>
             )}
           </dl>
@@ -167,10 +158,7 @@ export default async function ClinicPage({ params }: Props) {
             <p className="max-w-(--container-reading)">{clinic.summary}</p>
           </section>
 
-          <section
-            aria-labelledby="book"
-            className="framed grid gap-5 p-5 offset-coral sm:p-8"
-          >
+          <section aria-labelledby="book" className="framed grid gap-5 p-5 offset-coral sm:p-8">
             <h2 id="book" className="text-2xl">
               Book your place
             </h2>
@@ -181,13 +169,8 @@ export default async function ClinicPage({ params }: Props) {
               </Notice>
             ) : allFull ? (
               <Notice tone="warning" label="Fully booked">
-                <p className="font-semibold">
-                  All places in this session have been booked.
-                </p>
-                <p>
-                  Check this page again later: a place may become available if
-                  someone cancels.
-                </p>
+                <p className="font-semibold">All places in this session have been booked.</p>
+                <p>Please choose another session.</p>
               </Notice>
             ) : (
               <BookingForm
