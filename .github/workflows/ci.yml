@@ -242,6 +242,7 @@ jobs:
         run: |
           npm run migrate
           npm run seed
+          node --import tsx tests/e2e/setup-pages.ts
 
       - name: Build the site
         if: steps.changes.outputs.run == 'true'
